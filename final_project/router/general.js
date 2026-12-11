@@ -64,19 +64,18 @@ public_users.get('/isbn/:isbn', async (req, res) => {
     }
 });
   
-// Get book details based on author
-public_users.get('/author/:author',function (req, res) {
-    let filtered_books = [];
-    let authors = Object.keys(books);
-    
-    for (let i = 0; i < authors.length; i++) {
-        if (books[authors[i]].author === req.params.author) {
-            filtered_books.push(books[authors[i]]);
-        }
+// Get book details based on author using Axios
+public_users.get("/author/:author", async (req, res) => {
+    try {
+        const response = await axios.get("http://localhost:5000/books");
+        const author = req.params.author;
+        const filtered_books = Object.values(response.data).filter(
+            book => book.author === author
+        );
+        res.json(filtered_books);
+    } catch (error) {
+        res.status(500).json({ message: "Error fetching books by author" });
     }
-    
-    res.send(filtered_books);
-  return res.status(300).json({message: "Yet to be implemented"});
 });
 
 // Get all books based on title
