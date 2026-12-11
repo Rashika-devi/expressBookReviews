@@ -78,19 +78,20 @@ public_users.get("/author/:author", async (req, res) => {
     }
 });
 
-// Get all books based on title
-public_users.get('/title/:title',function (req, res) {
-    let filtered_books = [];
-    let titles = Object.keys(books);
-    
-    for (let i = 0; i < titles.length; i++) {
-        if (books[titles[i]].title === req.params.title) {
-            filtered_books.push(books[titles[i]]);
-        }
+// Get book details based on title using Axios
+public_users.get("/title/:title", async (req, res) => {
+    try {
+        const response = await axios.get("http://localhost:5000/books");
+        const title = req.params.title;
+
+        const filtered_books = Object.values(response.data).filter(
+            book => book.title === title
+        );
+
+        res.json(filtered_books);
+    } catch (error) {
+        res.status(500).json({ message: "Error fetching books by title" });
     }
-    
-    res.send(filtered_books);
-  return res.status(300).json({message: "Yet to be implemented"});
 });
 
 //  Get book review
