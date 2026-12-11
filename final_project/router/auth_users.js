@@ -30,11 +30,7 @@ regd_users.post("/login", (req, res) => {
 
     if (authenticatedUser(username, password)) {
 
-        const accessToken = jwt.sign(
-            { username: username },
-            "access",
-            { expiresIn: "1h" }
-        );
+        const accessToken = jwt.sign({ username: username }, "access", { expiresIn: "1h" });
 
         req.session.authorization = {
             accessToken: accessToken,

@@ -1,4 +1,5 @@
 const express = require('express');
+const axios = require('axios');
 let books = require("./booksdb.js");
 let isValid = require("./auth_users.js").isValid;
 let users = require("./auth_users.js").users;
@@ -31,13 +32,21 @@ public_users.post("/register", (req, res) => {
     });
 });
 
-
-// Get the book list available in the shop
-public_users.get('/',function (req, res) {
-    res.send(JSON.stringify(books, null, 4));
-  return res.status(300).json({message: "Yet to be implemented"});
+public_users.get('/books', (req, res) => {
+    res.json(books);
 });
 
+
+// Get the book list available in the shop
+// Get the book list available in the shop
+public_users.get('/', async (req, res) => {
+    try {
+        const response = await axios.get('http://localhost:5000/books');
+        res.json(response.data);
+    } catch (error) {
+        res.status(500).json({ message: "Error fetching books" });
+    }
+});
 // Get book details based on ISBN
 public_users.get('/isbn/:isbn',function (req, res) {
     const isbn = req.params.isbn;
